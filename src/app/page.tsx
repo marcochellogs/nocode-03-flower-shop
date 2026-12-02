@@ -1,11 +1,10 @@
 import { BOUQUETS } from "./bouquets";
-import "./loud.css";
 
 export default function Home() {
   return (
-    <main className="loud mx-auto max-w-[var(--width)] px-4 py-10">
+    <main className="mx-auto max-w-[var(--width)] px-4 py-10">
       <h1 className="font-heading text-4xl font-bold">Fiori Rosa</h1>
-      <p className="mt-2 text-lg text-muted">FLOWERS!!! FLOWERS!!! BUY THEM ALL!!!</p>
+      <p className="mt-2 text-lg text-muted">Fresh flowers, tied by hand, in the middle of town.</p>
 
       <h2 className="mt-10 font-heading text-2xl font-bold">Our bouquets</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-bouquets>
