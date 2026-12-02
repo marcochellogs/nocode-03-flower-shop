@@ -1,0 +1,139 @@
+/* AI Builder Course design kit, for Next.js starters and demo apps (Tailwind CSS 4,
+   the create-next-app default). Replace app/globals.css with this file.
+   Pick a look in app/layout.tsx: <html lang="en" data-look="harbour">
+   Give each business its own colour by changing --accent in that look below.
+   The same looks as ../course.css. Change one, change the other.
+   Tailwind classes this adds: bg-bg, bg-surface, text-text, text-muted, border-line,
+   bg-accent, text-accent, text-on-accent, font-heading, rounded-kit. */
+
+@import "tailwindcss";
+
+:root {
+  --bg: #ffffff;
+  --surface: #f6f6f4;
+  --text: #1c1c1a;
+  --muted: #66665f;
+  --line: #e2e2dc;
+  --accent: #1f4fd8;
+  --on-accent: #ffffff;
+  --heading-font: Avenir, Montserrat, Corbel, "URW Gothic", system-ui, sans-serif;
+  --text-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 10px;
+  --width: 64rem;
+}
+
+/* Warm paper and a serif: bakeries, ceramics, farm stays, bookshops. */
+[data-look="clay"] {
+  --bg: #faf6ef;
+  --surface: #f1eadd;
+  --text: #2a2420;
+  --muted: #74685c;
+  --line: #e0d5c3;
+  --accent: #a4442b;
+  --heading-font: "Iowan Old Style", "Palatino Linotype", "URW Palladio L", P052, Georgia, serif;
+  --radius: 4px;
+}
+
+/* White, black and one sharp colour: agencies, clinics, law offices, tools. */
+[data-look="ink"] {
+  --bg: #ffffff;
+  --surface: #f4f4f5;
+  --text: #111113;
+  --muted: #5d5d66;
+  --line: #e1e1e6;
+  --accent: #111113;
+  --heading-font: Seravek, "Gill Sans Nova", Ubuntu, Calibri, system-ui, sans-serif;
+  --radius: 2px;
+}
+
+/* Soft green and round shapes: gardens, groomers, gyms, schools. */
+[data-look="garden"] {
+  --bg: #f7faf4;
+  --surface: #e9f1e2;
+  --text: #1d2a1f;
+  --muted: #5b6b5d;
+  --line: #d3e0cb;
+  --accent: #2f6b3c;
+  --heading-font: ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, "Arial Rounded MT Bold", Calibri, system-ui, sans-serif;
+  --radius: 16px;
+}
+
+/* Cool blue and a slab: bike shops, couriers, rentals, sports clubs. */
+[data-look="harbour"] {
+  --bg: #f5f8fb;
+  --surface: #e6edf4;
+  --text: #14212e;
+  --muted: #55667a;
+  --line: #cfdbe7;
+  --accent: #0b5cad;
+  --heading-font: Rockwell, "Rockwell Nova", "Roboto Slab", "DejaVu Serif", Georgia, serif;
+  --radius: 6px;
+}
+
+/* Dark: theatres, music schools, events, bars. */
+[data-look="night"] {
+  --bg: #15141a;
+  --surface: #211f29;
+  --text: #f2efe9;
+  --muted: #a8a3b3;
+  --line: #34313f;
+  --accent: #f0b445;
+  --on-accent: #15141a;
+  --heading-font: Didot, "Bodoni MT", "Noto Serif Display", "URW Palladio L", P052, Georgia, serif;
+  --radius: 0px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-heading: var(--heading-font);
+  --font-sans: var(--text-font);
+  --radius-kit: var(--radius);
+}
+
+/* Plain tags look right before any class is added. Tailwind classes still win over these. */
+@layer base {
+  body { background: var(--bg); color: var(--text); font-family: var(--text-font); font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--heading-font); line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 700; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.45rem, 3.5vw, 1.9rem); font-weight: 700; }
+  h3 { font-size: 1.15rem; font-weight: 700; }
+  a { color: var(--accent); text-underline-offset: 0.2em; }
+  label { font-weight: 600; font-size: 0.95rem; }
+  input, select, textarea {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.65rem 0.8rem;
+    width: 100%;
+  }
+  button, [type="submit"] {
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 0.75rem 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { text-align: left; font-weight: 600; font-size: 0.82rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+  th, td { padding: 0.7rem 0.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+}
+
+/* The few classes course.css has, for starters that need them. */
+@layer components {
+  .button { display: inline-block; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); border-radius: var(--radius); padding: 0.75rem 1.3rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .button:hover, button:hover { filter: brightness(1.1); }
+  button.secondary, .button.secondary { background: transparent; color: var(--accent); }
+  [data-look="ink"] .button.secondary, [data-look="ink"] button.secondary { color: var(--text); }
+  .badge { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-size: 0.8rem; }
+  .notice { margin-top: 1.5rem; padding: 0.9rem 1.1rem; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
+}
