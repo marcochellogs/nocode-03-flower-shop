@@ -6,9 +6,9 @@ Your words, not Claude's. Claude never writes this file for you.
 
 Saved in a save point before my first ruin.
 
-- My decision: which ruin I do on a copy, and why:
-- Prediction 1: after going back from the unsaved ruin, the new files are still there (yes or no):
-- Prediction 2: after the saved ruin and its undo, the line has this many save points:
+- My decision: which ruin I do on a copy, and why: I will do the saved ruin on a copy, because the main page stays safe, even if it is one more step.
+- Prediction 1: after going back from the unsaved ruin, the new files are still there (yes or no): yes
+- Prediction 2: after the saved ruin and its undo, the line has this many save points: 4
 
 ## What happened
 
